@@ -1,34 +1,33 @@
-def bresenham_line(x1, y1, x2, y2):
-    pixels = []
-    dx = abs(x2 - x1)
-    dy = abs(y2 - y1)
-    x, y = x1, y1
+import matplotlib.pyplot as plt
 
-    x_inc = 1 if x2 > x1 else -1
-    y_inc = 1 if y2 > y1 else -1
+x1, y1, x2, y2 = 2, 2, 8, 6
 
-    if dx >= dy:
-        p = 2 * dy - dx
-        while x != x2 + x_inc:
-            pixels.append((x, y))
-            if p >= 0:
-                y += y_inc
-                p -= 2 * dx
-            p += 2 * dy
-            x += x_inc
+dx = x2 - x1
+dy = y2 - y1
+d = 2 * dy - dx
+y = y1
+
+points = []
+for x in range(x1, x2 + 1):
+    points.append((x, y))
+    if d >= 0:
+        y += 1
+        d += 2 * (dy - dx)
     else:
-        p = 2 * dx - dy
-        while y != y2 + y_inc:
-            pixels.append((x, y))
-            if p >= 0:
-                x += x_inc
-                p -= 2 * dy
-            p += 2 * dx
-            y += y_inc
+        d += 2 * dy
 
-    return pixels
+print(points)
+# Output: [(2, 2), (3, 3), (4, 3), (5, 4), (6, 5), (7, 5), (8, 6)]
 
+xs = [p[0] for p in points]
+ys = [p[1] for p in points]
 
-line_pixels = bresenham_line(10, 10, 20, 35)
-for pixel in line_pixels:
-    print(pixel)
+plt.plot([x1, x2], [y1, y2], "k", label="Straight Line")
+plt.plot(xs, ys, "bo-", label="Bresenham Points")
+plt.title("Line from (2, 2) to (8, 6) using Bresenham")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.legend()
+plt.grid(True)
+plt.show()
+plt.savefig("bresenham_line.png")

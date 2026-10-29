@@ -1,27 +1,33 @@
-def dda_line(x1, y1, x2, y2):
-    dx = x2 - x1
-    dy = y2 - y1
+import matplotlib.pyplot as plt
 
-    steps = max(abs(dx), abs(dy))
+x1, y1, x2, y2 = 2, 2, 8, 6
 
-    if steps == 0:
-        return [(x1, y1)]
+dx = x2 - x1
+dy = y2 - y1
+steps = dx
+x_inc = 1
+y_inc = dy / steps
 
-    x_inc = dx / steps
-    y_inc = dy / steps
+x, y = x1, y1
+points = []
 
-    x = x1
-    y = y1
-    pixels = []
+for i in range(steps + 1):
+    points.append((int(x + 0.5), int(y + 0.5)))
+    x += x_inc
+    y += y_inc
 
-    for _ in range(steps + 1):
-        pixels.append((round(x), round(y)))
-        x += x_inc
-        y += y_inc
+print(points)
+# Output: [(2, 2), (3, 3), (4, 3), (5, 4), (6, 5), (7, 5), (8, 6)]
 
-    return pixels
+xs = [p[0] for p in points]
+ys = [p[1] for p in points]
 
-
-line_pixels = dda_line(10, 10, 20, 35)
-for pixel in line_pixels:
-    print(pixel)
+plt.plot([x1, x2], [y1, y2], "k", label="Straight Line")
+plt.plot(xs, ys, "bo-", label="DDA Points")
+plt.title("Line from (2, 2) to (8, 6) using DDA")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.legend()
+plt.grid(True)
+plt.show()
+plt.savefig("dda_line.png")
