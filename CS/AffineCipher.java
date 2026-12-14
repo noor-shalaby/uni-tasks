@@ -1,8 +1,6 @@
 import java.util.Scanner;
 
 public class AffineCipher {
-
-    // Greatest Common Divisor (Euclidean algorithm)
     static int gcd(int a, int b) {
         while (b != 0) {
             int t = a % b;
@@ -12,7 +10,6 @@ public class AffineCipher {
         return a;
     }
 
-    // Modular multiplicative inverse of a mod 26 (try values from 1 to 25)
     static int modInverse(int a) {
         a = ((a % 26) + 26) % 26;
         for (int i = 1; i < 26; i++) {
@@ -20,7 +17,7 @@ public class AffineCipher {
                 return i;
             }
         }
-        return -1; // never happens if a is coprime with 26
+        return -1;
     }
 
     // C = (a * P + b) % 26
@@ -53,7 +50,6 @@ public class AffineCipher {
         int a = sc.nextInt();
         int b = sc.nextInt();
 
-        // Check that a is coprime with 26, else print error and stop
         if (gcd(a, 26) != 1) {
             System.out.println("Error: 'a' must be coprime with 26");
             return;
