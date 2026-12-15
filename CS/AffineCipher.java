@@ -57,18 +57,18 @@ public class AffineCipher {
         }
 
         System.out.print("Enter 1 for Encryption, 2 for Decryption: ");
-        int choice = sc.nextInt();
+        int prompt = sc.nextInt();
 
-        if (choice == 1) {
+        if (prompt == 1) {
             System.out.print("Enter UpperCase text to encrypt, without spaces: ");
             String text = sc.next().toUpperCase();
             System.out.println("Encrypted = " + encrypt(text, a, b));
-        } else if (choice == 2) {
+        } else if (prompt == 2) {
             System.out.print("Enter UpperCase text to decrypt, without spaces: ");
             String text = sc.next().toUpperCase();
             System.out.println("Decrypted = " + decrypt(text, a, b));
         } else {
-            System.out.println("Error: invalid choice, enter 1 or 2");
+            System.out.println("Error: invalid prompt, enter 1 or 2");
         }
 
         sc.close();
