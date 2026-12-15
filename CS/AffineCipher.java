@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+
 public class AffineCipher {
     static int gcd(int a, int b) {
         while (b != 0) {
@@ -46,7 +47,7 @@ public class AffineCipher {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Enter The two keys (a, b) in 2 separate lines:");
+        System.out.println("Enter The two keys (a, b):");
         int a = sc.nextInt();
         int b = sc.nextInt();
 
